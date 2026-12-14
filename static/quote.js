@@ -41,7 +41,7 @@ function quoteSummary(quote) {
     " + GST " +
     formatRupees(quote.gst) +
     " = " +
-    formatRupees(quote.total_amount)
+    formatRupees(quote.total)
   );
 }
 
