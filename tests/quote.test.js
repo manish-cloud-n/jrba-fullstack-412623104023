@@ -25,3 +25,8 @@ test("T2 quote summary displays correct total", () => {
 
   assert.strictEqual(q.quoteSummary(quote), "1 hour: ₹375 + GST ₹68 = ₹443");
 });
+test("T6 todayISO returns Indian date", () => {
+  const now = new Date("2026-12-14T20:00:00Z");
+
+  assert.strictEqual(q.todayISO(now), "2026-12-15");
+});

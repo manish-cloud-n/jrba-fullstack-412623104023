@@ -2,11 +2,12 @@
 // Works in the browser (as a normal <script>) and in Node.js (for tests).
 
 function todayISO(now) {
-  // Today's date in India as YYYY-MM-DD - the default value of the date box
   now = now || new Date();
-  return now.toISOString().slice(0, 10);
-}
 
+  const indiaTime = new Date(now.getTime() + 330 * 60 * 1000);
+
+  return indiaTime.toISOString().slice(0, 10);
+}
 function slotLabel(hour) {
   // 6 -> "6 AM", 12 -> "12 PM", 18 -> "6 PM"
   const suffix = hour < 12 ? "AM" : "PM";
