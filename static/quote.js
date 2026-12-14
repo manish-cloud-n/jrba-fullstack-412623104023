@@ -24,7 +24,7 @@ function buildQuoteUrl(courtId, playDate, startHour, hours) {
   const params = new URLSearchParams({
     court_id: courtId,
     date: playDate,
-    start: startHour,
+    start_hour: startHour,
     hours: hours,
   });
   return "/api/quote?" + params.toString();
