@@ -5,7 +5,7 @@ Open this folder in VS Code. In PowerShell run:
     .\.venv\Scripts\python.exe -m pip install -r requirements.txt
     .\.venv\Scripts\python.exe app.py
 
-Open http://127.0.0.1:5000/ . Test account: arun@example.com / Arun@2026. For seed availability select Turf A and 2026-12-12. SQLite initializes automatically. Do not commit arena.db or .env.
+Open https://jrba-fullstack-412623104023.onrender.com Test account: arun@example.com / Arun@2026. For seed availability select Turf A and 2026-12-12. SQLite initializes automatically. Do not commit arena.db or .env.
 
 | Setting | Default |
 |---|---|
