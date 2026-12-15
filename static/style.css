@@ -109,6 +109,23 @@ li {
   margin: 10px 0;
   overflow-wrap: anywhere;
 }
+.table-scroll {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid #dce6de;
+  white-space: nowrap;
+}
+th {
+  background: #edf6ef;
+}
 footer {
   text-align: center;
   padding: 20px;
