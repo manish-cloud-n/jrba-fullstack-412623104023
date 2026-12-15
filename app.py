@@ -241,11 +241,41 @@ def cancel(bid):
 @app.get('/api/admin/bookings')
 @staff_required
 def admin():
-    day=request.args.get('date')
-    if not valid_date(day): return invalid({'date':'Enter a valid YYYY-MM-DD date'})
+    day = request.args.get('date')
+
+    sql = """
+        SELECT b.*,
+               c.name AS court_name,
+               u.name AS customer_name,
+               u.email AS customer_email
+        FROM bookings b
+        JOIN courts c ON c.id = b.court_id
+        JOIN users u ON u.id = b.user_id
+    """
+
+    params = []
+
+    if day:
+        if not valid_date(day):
+            return invalid({'date': 'Enter a valid date'})
+
+        sql += " WHERE b.play_date = ?"
+        params.append(day)
+
+    sql += " ORDER BY b.play_date, b.start_hour"
+
     with closing(get_db()) as conn:
-        rows=[dict(r) for r in conn.execute('SELECT b.*,c.name AS court_name,u.name AS customer_name FROM bookings b JOIN courts c ON c.id=b.court_id JOIN users u ON u.id=b.user_id WHERE b.play_date=? ORDER BY b.court_id,b.start_hour',(day,))]
-    return jsonify(count=len(rows),bookings=rows)
+        rows = [
+            dict(r) for r in conn.execute(sql, params)
+        ]
+
+    return jsonify(
+        count=len(rows),
+        total_bookings=len(rows),
+        booked=sum(r['status'] == 'booked' for r in rows),
+        cancelled=sum(r['status'] == 'cancelled' for r in rows),
+        bookings=rows
+    )
 
 if not os.path.exists(DATABASE_PATH):
     init_db()
