@@ -116,3 +116,43 @@ def test_cannot_cancel_another_booking(client):
         f"/api/bookings/{booking_id}/cancel"
     )
     assert response.status_code == 200
+
+
+def test_staff_can_view_all_bookings_but_customer_cannot(client):
+    response = client.get("/api/admin/bookings/all")
+    assert response.status_code == 401
+
+    customer = arena.app.test_client()
+    register(customer)
+    response = customer.get("/api/admin/bookings/all")
+    assert response.status_code == 403
+    response = customer.get("/api/bookings/mine")
+    assert response.status_code == 200
+    assert response.get_json()["count"] == 0
+
+    staff = arena.app.test_client()
+    response = staff.post("/api/auth/login", json={
+        "email": "nandhini@aadukalam.in",
+        "password": "Staff@2026"
+    })
+    assert response.status_code == 200
+    assert response.get_json()["user"]["role"] == "staff"
+
+    response = staff.get("/api/admin/bookings/all")
+    assert response.status_code == 200
+    result = response.get_json()
+    assert result["total_bookings"] == 8
+    assert result["booked"] > 0
+    assert result["cancelled"] > 0
+    assert {booking["status"] for booking in result["bookings"]} == {
+        "booked", "cancelled"
+    }
+    assert all(
+        {"customer_name", "court_name", "play_date", "start_hour", "hours"}
+        <= booking.keys()
+        for booking in result["bookings"]
+    )
+    assert any(
+        booking["customer_name"] == "Arun Kumar"
+        for booking in result["bookings"]
+    )

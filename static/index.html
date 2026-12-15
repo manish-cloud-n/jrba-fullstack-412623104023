@@ -73,6 +73,25 @@
         <h2>My bookings</h2>
         <ul id="my-bookings"></ul>
       </section>
+      <section id="staff-bookings-section" hidden>
+        <h2>All customer bookings</h2>
+        <p id="staff-bookings-summary" role="status" aria-live="polite"></p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Customer</th>
+                <th scope="col">Court</th>
+                <th scope="col">Date</th>
+                <th scope="col">Time slot</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="staff-bookings"></tbody>
+          </table>
+        </div>
+      </section>
     </main>
     <footer>Aadukalam Sports Arena</footer>
     <script src="/static/quote.js"></script>
