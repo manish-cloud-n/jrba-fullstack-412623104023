@@ -32,10 +32,17 @@ def get_db():
 
 def init_db():
     with closing(get_db()) as conn:
-        for filename in ('schema.sql', 'seed.sql'):
-            conn.executescript((BASE_DIR / filename).read_text(encoding='utf-8'))
+        for filename in ("schema.sql", "seed.sql"):
+            conn.executescript(
+                (BASE_DIR / filename).read_text()
+            )
+
         for email, password in SEED_PASSWORDS.items():
-            conn.execute('UPDATE users SET password_hash = ? WHERE email = ?', (generate_password_hash(password), email))
+            conn.execute(
+                "UPDATE users SET password_hash = ? WHERE email = ?",
+                (generate_password_hash(password), email)
+            )
+
         conn.commit()
 
 @app.get('/api/health')

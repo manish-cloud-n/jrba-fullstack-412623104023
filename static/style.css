@@ -1,1 +1,133 @@
-*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;color:#17352c;background:#edf3ee}header{background:linear-gradient(120deg,#102f26,#216344);color:white;padding:40px max(5vw,20px)}header h1{font-size:clamp(36px,7vw,68px);line-height:1.05;margin:24px 0}main{max-width:1120px;margin:auto;padding:20px}section{background:white;border:1px solid #dce6de;border-radius:16px;padding:22px;margin-bottom:20px}h2{margin-top:0}label{display:block;font-weight:600;margin:8px 0}input,select,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #bacbc0;max-width:100%}input,select{width:100%}button{background:#176444;color:white;cursor:pointer;border:0;margin-top:8px}button:disabled{cursor:not-allowed;background:#e4e7e5;color:#777}button.selected{outline:3px solid #123e2c;background:#123e2c;color:white}.forms,.controls,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}.cards article{background:#edf6ef;border-radius:12px;padding:16px}.cards strong{display:block}#slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#slots button{margin:0}.available{background:#d6efdc;color:#174a30}.booked{background:#eee;color:#888}#quote{font-weight:700}#message{color:#174a30;overflow-wrap:anywhere}li{margin:10px 0;overflow-wrap:anywhere}footer{text-align:center;padding:20px}[hidden]{display:none!important}@media(max-width:450px){main{padding:10px}section{padding:14px}#slots{grid-template-columns:repeat(4,minmax(0,1fr))}#slots button{padding:8px 2px;font-size:13px}}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 16px system-ui, sans-serif;
+  color: #17352c;
+  background: #edf3ee;
+}
+header {
+  background: linear-gradient(120deg, #102f26, #216344);
+  color: white;
+  padding: 40px max(5vw, 20px);
+}
+header h1 {
+  font-size: clamp(36px, 7vw, 68px);
+  line-height: 1.05;
+  margin: 24px 0;
+}
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 20px;
+}
+section {
+  background: white;
+  border: 1px solid #dce6de;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+h2 {
+  margin-top: 0;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin: 8px 0;
+}
+input,
+select,
+button {
+  font: inherit;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #bacbc0;
+  max-width: 100%;
+}
+input,
+select {
+  width: 100%;
+}
+button {
+  background: #176444;
+  color: white;
+  cursor: pointer;
+  border: 0;
+  margin-top: 8px;
+}
+button:disabled {
+  cursor: not-allowed;
+  background: #e4e7e5;
+  color: #777;
+}
+button.selected {
+  outline: 3px solid #123e2c;
+  background: #123e2c;
+  color: white;
+}
+.forms,
+.controls,
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+}
+.cards article {
+  background: #edf6ef;
+  border-radius: 12px;
+  padding: 16px;
+}
+.cards strong {
+  display: block;
+}
+#slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+#slots button {
+  margin: 0;
+}
+.available {
+  background: #d6efdc;
+  color: #174a30;
+}
+.booked {
+  background: #eee;
+  color: #888;
+}
+#quote {
+  font-weight: 700;
+}
+#message {
+  color: #174a30;
+  overflow-wrap: anywhere;
+}
+li {
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 450px) {
+  main {
+    padding: 10px;
+  }
+  section {
+    padding: 14px;
+  }
+  #slots {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #slots button {
+    padding: 8px 2px;
+    font-size: 13px;
+  }
+}
