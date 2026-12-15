@@ -15,6 +15,8 @@ Open https://jrba-fullstack-412623104023-2.onrender.com/ Test account: arun@exam
 
 ## Deploy on Render
 
-The included `render.yaml` defines a free Python web service. In Render, choose **New > Blueprint**, connect this GitHub repository, and apply the blueprint. Render installs `requirements.txt`, runs Gunicorn on its assigned port, and generates a production `SECRET_KEY`. The `/api/health` endpoint is used for health checks.
+The existing service at https://jrba-fullstack-412623104023-2.onrender.com/ is connected to this repository's `main` branch and automatically deploys pushes. The included `render.yaml` defines a free Python service for a new Blueprint deployment; applying it creates a separate service named `aadukalam-sports-arena`.
+
+For the existing service, set `APP_ENV` to `production` and generate `SECRET_KEY` in Render, then save and redeploy. Keep `DATABASE_PATH` as `arena.db`. The `/api/health` endpoint is used for health checks.
 
 This free configuration stores SQLite data in `arena.db`, which is ephemeral: bookings can be lost when the service restarts or redeploys. Use a paid Render persistent disk and set `DATABASE_PATH` to a file under its mount path if bookings must persist. Live deployment, screenshots, AI log and authentic incremental Git history are not included.
