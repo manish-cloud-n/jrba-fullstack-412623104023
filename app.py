@@ -238,7 +238,9 @@ def cancel(bid):
         row=conn.execute(BOOK_SQL+' WHERE b.id=?',(bid,)).fetchone()
     return jsonify(dict(row))
 
+# AI-assisted: Staff customer booking details
 @app.get('/api/admin/bookings')
+@app.get('/api/admin/bookings/all')
 @staff_required
 def admin():
     day = request.args.get('date')
@@ -257,7 +259,7 @@ def admin():
 
     if day:
         if not valid_date(day):
-            return invalid({'date': 'Enter a valid date'})
+            return invalid({'date': 'Invalid date'})
 
         sql += " WHERE b.play_date = ?"
         params.append(day)
