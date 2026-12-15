@@ -13,4 +13,8 @@ Open https://jrba-fullstack-412623104023.onrender.com Test account: arun@example
 | SECRET_KEY | dev-only-secret (replace in production) |
 | DATABASE_PATH | arena.db |
 
-Deployment: install requirements and start `gunicorn app:app`; set APP_ENV=production and a random SECRET_KEY. Free ephemeral hosting may reset the database. Live deployment, screenshots, AI log and authentic incremental Git history are not included.
+## Deploy on Render
+
+The included `render.yaml` defines a free Python web service. In Render, choose **New > Blueprint**, connect this GitHub repository, and apply the blueprint. Render installs `requirements.txt`, runs Gunicorn on its assigned port, and generates a production `SECRET_KEY`. The `/api/health` endpoint is used for health checks.
+
+This free configuration stores SQLite data at `/tmp/arena.db`, which is ephemeral: bookings can be lost when the service restarts or redeploys. Use a paid Render persistent disk and set `DATABASE_PATH` to a file under its mount path if bookings must persist. Live deployment, screenshots, AI log and authentic incremental Git history are not included.
