@@ -10,6 +10,6 @@ services:
       - key: APP_ENV
         value: production
       - key: DATABASE_PATH
-        value: /tmp/arena.db
+        value: arena.db
       - key: SECRET_KEY
         generateValue: true
